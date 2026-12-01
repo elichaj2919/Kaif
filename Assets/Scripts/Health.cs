@@ -22,6 +22,9 @@ public class Health : MonoBehaviour
         playerInput = GetComponent<PlayerInput>();
         
         updateUI.UpdateHealth(hp);
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
+        
     }
 
     private void ApplyDamage(float damage)
@@ -35,18 +38,25 @@ public class Health : MonoBehaviour
 
         if (hp <= 0)
         {
-            isDead = true;
-            hp = 0;
-            anim.SetBool(name: "Death", isDead);
-            playerInput.enabled = false;
-            updateUI.ShowGameOverUI();
-
-            print("Потрачено");
+            Death();
         }
     }
 
-    
-     private void OnTriggerStay(Collider other)
+    private void Death()
+    {
+        isDead = true;
+        hp = 0;
+        anim.SetBool(name: "Death", isDead);
+        playerInput.enabled = false;
+        updateUI.ShowGameOverUI();
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
+
+        print("Потрачено");
+    }
+
+
+    private void OnTriggerStay(Collider other)
 
     { 
         if (other.CompareTag("Damage"))
